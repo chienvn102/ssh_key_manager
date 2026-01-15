@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.sshmanager.controller.MainController"
+            styleClass="root-pane">
+
+    <!-- Top Bar -->
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="15">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+
+            <Label text="SSH Key Manager" styleClass="app-title"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Terminal:" styleClass="terminal-label"/>
+            <ComboBox fx:id="terminalComboBox" styleClass="terminal-combo"/>
+
+            <Button fx:id="refreshButton" text="Refresh" onAction="#refreshData" styleClass="toolbar-button"/>
+            <Button text="Settings" onAction="#showSettingsDialog" styleClass="toolbar-button"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <HBox styleClass="main-content">
+            
+            <!-- Sidebar -->
+            <VBox styleClass="sidebar" prefWidth="300" minWidth="260">
+                <padding>
+                    <Insets top="15" right="15" bottom="15" left="15"/>
+                </padding>
+
+                <!-- SSH Keys Section -->
+                <VBox styleClass="sidebar-section" VBox.vgrow="ALWAYS">
+                    <HBox styleClass="section-header" alignment="CENTER_LEFT" spacing="10">
+                        <Label text="SSH KEYS" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="newKeyButton" text="+" onAction="#showNewKeyDialog" styleClass="add-button"/>
+                    </HBox>
+                    <ListView fx:id="keyListView" styleClass="item-list" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <Separator styleClass="section-separator"/>
+
+                <!-- SSH Hosts Section -->
+                <VBox styleClass="sidebar-section" VBox.vgrow="ALWAYS">
+                    <HBox styleClass="section-header" alignment="CENTER_LEFT" spacing="10">
+                        <Label text="HOSTS" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="newHostButton" text="+" onAction="#showNewHostDialog" styleClass="add-button"/>
+                    </HBox>
+                    <ListView fx:id="hostListView" styleClass="item-list" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </VBox>
+
+            <!-- Detail Pane -->
+            <VBox fx:id="detailPane" styleClass="detail-pane" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="25" right="30" bottom="25" left="30"/>
+                </padding>
+
+                <Label fx:id="detailTitle" text="SSH Key Manager" styleClass="detail-title"/>
+                <Separator styleClass="detail-separator"/>
+                <VBox fx:id="detailContent" VBox.vgrow="ALWAYS" spacing="10"/>
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- Bottom Bar -->
+    <bottom>
+        <HBox styleClass="bottom-bar" alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Tip: Double-click a host to connect instantly" styleClass="tip-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
